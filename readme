@@ -1,0 +1,143 @@
+# AI Chatbot with Groq and MySQL
+
+A Python-based conversational AI chatbot powered by the Groq API and backed by MySQL for persistent conversation storage.
+
+## Project Overview
+
+This project demonstrates how to build an AI chatbot using Python, integrate a Large Language Model (LLM) through an API, manage conversational context, and store chat history in a relational database.
+
+## Technologies Used
+
+- **Python** – Application development
+- **Groq API** – LLM inference
+- **OpenAI Python SDK** – API client configured for Groq
+- **MySQL** – Conversation and message storage
+- **mysql-connector-python** – Database connectivity
+- **python-dotenv** – Environment variable management
+- **Git & GitHub** – Version control
+
+## Project Structure
+
+```text
+week1-chatbot/
+│
+├── main.py
+├── database.py
+├── test_db.py
+├── requirements.txt
+├── .env
+├── .gitignore
+└── README.md
+```
+
+## Features
+
+- AI-powered conversational responses
+- Session-based conversational memory
+- Groq API integration
+- MySQL database connectivity
+- Conversation record creation
+- User and assistant message storage
+- Environment variable-based configuration
+
+## Database Design
+
+Database name: `ai_chatbot`
+
+### 1. conversations
+
+Stores individual chat sessions.
+
+| Column | Description |
+|---|---|
+| id | Primary key |
+| title | Conversation title |
+| created_at | Creation timestamp |
+| updated_at | Last update timestamp |
+
+### 2. messages
+
+Stores messages associated with conversations.
+
+| Column | Description |
+|---|---|
+| id | Primary key |
+| conversation_id | Related conversation |
+| role | User, assistant, or system |
+| content | Message content |
+| created_at | Message timestamp |
+
+## Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/013shiva/week1-chatbot1.git
+cd week1-chatbot1
+```
+
+### 2. Create a virtual environment
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+MYSQL_HOST=localhost
+MYSQL_USER=your_mysql_username
+MYSQL_PASSWORD=your_mysql_password
+MYSQL_DATABASE=ai_chatbot
+```
+
+Never upload your `.env` file or expose your API keys and database passwords.
+
+### 5. Set up MySQL
+
+Create the database and required tables using the SQL schema used by this project.
+
+### 6. Test database connectivity
+
+```bash
+python test_db.py
+```
+
+### 7. Run the chatbot
+
+```bash
+python main.py
+```
+
+Type `exit` to end the conversation.
+
+## Current Implementation
+
+The chatbot maintains conversational context during an active session and stores user and assistant messages in MySQL.
+
+**Planned enhancement:** Retrieve previous conversations from MySQL after restarting the application, enabling persistent conversational memory across sessions.
+
+## Learning Objectives
+
+- Understand LLM API integration
+- Work with Python application architecture
+- Implement conversational context management
+- Connect Python applications to MySQL
+- Store and manage structured chat history
+- Use Git and GitHub for project version control
+
+## Author
+
+**Shiva Kumar**
+
+AI Engineering Learning Journey | 2026
